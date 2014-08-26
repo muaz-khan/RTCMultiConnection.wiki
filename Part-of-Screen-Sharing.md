@@ -1,7 +1,7 @@
 [RTCMultiConnection](http://www.rtcmulticonnection.org/) supports [html2canvas](https://github.com/muaz-khan/WebRTC-Experiment/tree/master/part-of-screen-sharing) based part of screen capturing and sharing; however there is demos for screen-cropping as well.
 
 1. [html2canvas based part of screen sharing demo](https://www.webrtc-experiment.com/RTCMultiConnection/RTCMultiConnection.sharePartOfScreen.html)
-2. [screen sharing & cropping the resulting video](https://github.com/muaz-khan/WebRTC-Experiment/tree/master/part-of-screen-sharing)
+2. [screen sharing & cropping the resulting video](https://www.webrtc-experiment.com/RTCMultiConnection/cropped-screen-sharing.html)
 
 HTML2Canvas based demo is simpler to implement:
 
@@ -139,7 +139,7 @@ connection.onstream = function(event) {
 You can invoke `sendCoordinates` method when user modifies `CROP_X`, `CROP_Y`, `CROP_W` and `CROP_H` values. E.g.
 
 ```javascript
-document.getElementbyId('sync-cropped-coordinated').onclick = sendCoordinates;
+document.getElementbyId('sync-cropped-coordinates').onclick = sendCoordinates;
 ```
 
 Demos Source codes:
