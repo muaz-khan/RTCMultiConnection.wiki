@@ -53,8 +53,57 @@ Firefox's screen capturing API are currently providing audio capturing along wit
 
 So, remote desktop capturing need to be implemented in the application-level, by keeping all the expected security considerations in mind.
 
+## `addStream` and `removeStream`
+
+```javascript
+btnAddStream.onclick = function() {
+    connection.addStream({
+        screen: true,
+        oneway: true
+    });
+};
+
+btnRemoveAllScreenStreams.onclick = function() {
+    connection.removeStream({
+        screen: true,  // it will remove all screen streams
+        stop: true     // ask to stop old stream
+    });
+};
+
+btnRemoveSingleScreenStream.onclick = function() {
+    connection.removeStream('screen-stream-id');
+};
+```
+
+You can invoke `addStream` many times to share new screen, or share multiple screens. **Multiple screens can be captured and shared as following**:
+
+```javascript
+// https://cdn.WebRTC-Experiment.com/getScreenId.js
+
+btnCaptureAndRenegotiateNewScreen.onclick = function() {
+    getScreenId(function(error, sourceId, screen_constraints) {
+        navigator.getUserMedia = navigator.mozGetUserMedia || navigator.webkitGetUserMedia;
+
+        navigator.getUserMedia(screen_constraints, function(stream) {
+            // renegotiating screen
+            connection.renegotiate(stream, {
+                screen: true,
+                oneway: true
+            });
+        }, function() {});
+    });
+};
+```
+
 ## Bottom lines
 
 If screen is shared from chrome or Firefox; it can be viewed in any WebRTC compatible browser or application e.g. node-webkit, crosswalk-project, opera, or whatever else.
 
 You can even use [getScreenId.js](https://github.com/muaz-khan/WebRTC-Experiment/tree/master/getScreenId.js) to implement screen capturing directly in your own WebRTC application.
+
+## Reference Links
+
+1. http://www.rtcmulticonnection.org/docs/addStream/
+2. http://www.rtcmulticonnection.org/docs/removeStream/
+3. http://www.rtcmulticonnection.org/docs/session/
+4. https://github.com/muaz-khan/WebRTC-Experiment/tree/master/getScreenId.js
