@@ -45,7 +45,31 @@ connection3.session = {
 
 As you can see `connection1` is audio-only conferencing room, `connection2` is screen sharing, and `connection3` is data sharing. All these works in the same page without interrupting each other.
 
-Don't forget that a "channel" is merely a top-level big-room; main things in RTCMultiConnection are "sessions" i.e. sub-rooms or sub-channels or small-rooms.
+Don't forget that a "channel" is merely a top-level big-room; main thing in RTCMultiConnection is a "session" i.e. sub-room or sub-channel or a small-room.
+
+Here is how to set [`session-ids`](http://www.rtcmulticonnection.org/docs/sessionid/) i.e. how to open a session (small room) in a channel (big room):
+
+```javascript
+initiator.sessionid = 'unique-session-id';
+initiator.open();
+
+// or
+initiator.open('sessionid');
+
+// or
+participant.connect('sessionid');
+
+// or 
+participant.join('sessionid');
+
+// or
+participant.join({
+    userid: 'initiator-id',
+    sessionid: 'initiator-sessionid',
+    extra: 'initiator-extra',
+    session: 'initiator-session' // i.e. { audio: true, video: true }
+});
+```
 
 `leave` method allows a user to leave that "small-room" i.e. leave-session. User is still part of the channel i.e. user is still connected to main-big-room.
 
