@@ -162,6 +162,9 @@ Below code-snippets are using [`onmute`](http://www.rtcmulticonnection.org/docs/
 Here is how to implement voice activity detection in your applications:
 
 ```javascript
+// don't forget to link this:
+// https://github.com/muaz-khan/RTCMultiConnection/blob/master/dev/hark.js
+
 connection.onspeaking = function(e) {
     if (connection.numberOfConnectedUsers > 0) {
         // You can even use "sendCustomMessage"
