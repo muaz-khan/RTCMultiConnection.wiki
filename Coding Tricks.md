@@ -239,3 +239,131 @@ connection.onstream = function(e) {
     document.body.appendChild(e.mediaElement);
 };
 ```
+
+##### How to handle who is typing?
+
+* As soon as you'll press a key, a `lastMessageUUID` number will be generated; which will be used until you press ENTER key to send the message.
+* As soon as `onmessage` event is fired, remote users are using same `lastMessageUUID` object to create a DIV and display message e.g. "Remote peer is typing..."
+* Below code snippet is also having `modify` and `remove` methods; which allows you implement Skype-like behavior in your applications.
+
+```javascript
+var numberOfKeys = 0;
+var lastMessageUUID;
+
+document.querySelector('input[type=text]').onkeyup = function(e) {
+    numberOfKeys++;
+
+    if (numberOfKeys > 3) {
+        numberOfKeys = 0;
+    }
+
+    if (!numberOfKeys) {
+        if (!lastMessageUUID) {
+            lastMessageUUID = Math.round(Math.random() * 999999999) + 9995000;
+        }
+
+        connection.send({
+            typing: true,
+            lastMessageUUID: lastMessageUUID
+        });
+    }
+
+    if (!this.value.replace(/^\s+|\s+$/g, '').length) {
+        connection.send({
+            stoppedTyping: true,
+            lastMessageUUID: lastMessageUUID
+        });
+        return;
+    }
+
+    if (e.keyCode != 13) {
+        return;
+    }
+
+    // removing trailing/leading whitespace
+    this.value = this.value.replace(/^\s+|\s+$/g, '');
+
+    connection.send({
+        message: this.value,
+        lastMessageUUID: lastMessageUUID
+    });
+    appendDIV(this.value, lastMessageUUID, true);
+    lastMessageUUID = null;
+
+    this.value = '';
+};
+
+connection.onmessage = function(event) {
+    if (event.data.typing) {
+        appendDIV(event.userid + ' is typing..', event.data.lastMessageUUID);
+        return;
+    }
+
+    if (event.data.stoppedTyping) {
+        var div = document.getElementById(event.data.lastMessageUUID);
+        if (div) div.parentNode.removeChild(div);
+        return;
+    }
+
+    if (event.data.modified) {
+        var div = document.getElementById(event.data.lastMessageUUID);
+        if (div) {
+            div.innerHTML = event.data.message;
+        }
+        return;
+    }
+
+    if (event.data.removed) {
+        var div = document.getElementById(event.data.lastMessageUUID);
+        if (!div) return;
+        div.parentNode.removeChild(div);
+        return;
+    }
+
+    appendDIV(event.data.message, event.data.lastMessageUUID);
+};
+
+var chatContainer = document.querySelector('#chat-output');
+
+// a custom method used to append a new DIV into DOM
+function appendDIV(message, messageUUID) {
+    var existing = false,
+        div;
+
+    if (document.getElementById(messageUUID)) {
+        div = document.getElementById(messageUUID);
+        existing = true;
+    } else {
+        div = document.createElement('div');
+        if (messageUUID) {
+            div.id = messageUUID;
+        }
+    }
+
+    div.innerHTML = message;
+
+    if (!existing) {
+        chatContainer.insertBefore(div, chatContainer.firstChild);
+    }
+
+    div.tabIndex = 0;
+    div.focus();
+
+    document.querySelector('input[type=text]').focus();
+}
+
+function modify(lastMessageUUID, modifiedValue) {
+    connection.send({
+        message: modifiedValue,
+        lastMessageUUID: lastMessageUUID,
+        modified: true
+    });
+}
+
+function remove(lastMessageUUID) {
+    connection.send({
+        lastMessageUUID: lastMessageUUID,
+        removed: true
+    });
+}
+```
