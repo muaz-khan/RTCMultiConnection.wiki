@@ -367,3 +367,42 @@ function remove(lastMessageUUID) {
     });
 }
 ```
+
+##### Share screen using custom methods
+
+RTCMultiConnection is having [`attachExternalStream`](https://github.com/muaz-khan/RTCMultiConnection/blob/master/dev/RTCMultiConnection.js#L851) that can be used to attach multiple external screen streams.
+
+First of all, please enable screen sharing command-line flags:
+
+* https://github.com/muaz-khan/RTCMultiConnection/wiki/Screen-Sharing
+
+Or deploy [your own](https://github.com/muaz-khan/Chrome-Extensions/tree/master/desktopCapture) chrome extension. Then you can use [Screen-Capturing.js](https://github.com/muaz-khan/Chrome-Extensions/tree/master/Screen-Capturing.js) to capture screen.
+
+There is [Firefox-Extension](https://github.com/muaz-khan/Firefox-Extensions/tree/master/enable-screen-capturing) as well.
+
+Here is how to use `attachExternalStream` method:
+
+```javascript
+var screen_constraints = {
+    chromeMediaSource: 'screen'
+};
+
+var video_constraints = {
+    video: screen_constraints
+};
+
+navigator.webkitGetUserMedia(video_constraints, onScreenSuccess, onScreenFailure);
+
+function onScreenSuccess(screen_stream) {
+    connection.dontCaptureUserMedia = true;
+    connection.attachExternalStream(screen_stream);
+}
+
+function onScreenFailure(error) {
+    alert(JSON.stringify(error));
+}
+```
+
+[`dontCaptureUserMedia`](http://www.rtcmulticonnection.org/docs/dontCaptureUserMedia/) is merely used to ask RTCMultiConnection that, don't try to capture any stream itself. It isn't mandatory though.
+
+It is suggested to also set [`sdpConstraints`](http://www.rtcmulticonnection.org/docs/sdpConstraints/).
