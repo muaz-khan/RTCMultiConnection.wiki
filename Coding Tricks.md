@@ -395,7 +395,7 @@ navigator.webkitGetUserMedia(video_constraints, onScreenSuccess, onScreenFailure
 
 function onScreenSuccess(screen_stream) {
     connection.dontCaptureUserMedia = true;
-    connection.attachExternalStream(screen_stream);
+    connection.attachExternalStream(screen_stream, true);
 }
 
 function onScreenFailure(error) {
