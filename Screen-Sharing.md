@@ -1,5 +1,8 @@
 > This wiki-page explains how screen capturing & sharing is implemented and supported in RTCMultiConnection.
 
+* [Chrome-Extensions](https://github.com/muaz-khan/Chrome-Extensions)
+* [Firefox-Extensions](https://github.com/muaz-khan/Firefox-Extensions)
+
 Following kind of screen capturing & sharing scenarios can be implemented and used using RTCMultiConnection:
 
 1. Full screen or screen of opened applications' content
@@ -19,11 +22,11 @@ connection.session = {
 
 Full screen sharing requires following things:
 
-1. Chrome extension something like [desktopCapture extension](https://github.com/muaz-khan/WebRTC-Experiment/tree/master/Chrome-Extensions/desktopCapture)
+1. Chrome extension something like [desktopCapture extension](https://github.com/muaz-khan/Chrome-Extensions/tree/master/desktopCapture)
 2. Chrome command-line i.e. CL flag: `--enable-usermedia-screen-capturing`
 3. Firefox 33+ or Firefox nightly with two flags via `about:config` page
 
-Firefox nightly requires:
+[Firefox nightly requires](https://github.com/muaz-khan/Firefox-Extensions):
 
 1. `media.getusermedia.screensharing.enabled` flag to be set `true`
 2. `media.getusermedia.screensharing.allowed_domains` flag to be used to store ASCII domain names e.g. `localhost` or `www.webrtc-experiment.com`
@@ -107,3 +110,5 @@ You can even use [getScreenId.js](https://github.com/muaz-khan/WebRTC-Experiment
 2. http://www.rtcmulticonnection.org/docs/removeStream/
 3. http://www.rtcmulticonnection.org/docs/session/
 4. https://github.com/muaz-khan/WebRTC-Experiment/tree/master/getScreenId.js
+5. https://github.com/muaz-khan/Chrome-Extensions
+6. https://github.com/muaz-khan/Firefox-Extensions
