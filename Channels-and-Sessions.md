@@ -1,4 +1,6 @@
 > Summary: This wiki-page explains differences between "channels" and "sessions"; and how to manage sessions; how to disconnect and re-initiate sessions.
+>
+>>> This wiki is updated at Sep 05, 2015. Please scroll bottom to see new detailed explanation.
 
 RTCMultiConnection is based on "channels"; a term used for a big-room that can have many sub-rooms.
 
@@ -301,3 +303,146 @@ Whilst caring about session management, you should focus on `sessionid` or `chan
 connection.channel   = 'big-room';
 connection.sessionid = 'sub-small-room';
 ```
+
+# Updated at Sep 05, 2015
+
+Each participant MUST know big-room-id which is named as "channel-id".
+
+The real object that stores channel-id i.e. big-room-id is [`connection.channel`](http://www.rtcmulticonnection.org/docs/channel-id/). E.g.
+
+```javascript
+connection.channel = 'big-room-id';
+```
+
+All other methods (e.g. constructor) simply sets above object.
+
+If a participant knows above ["channel-id"](http://www.rtcmulticonnection.org/docs/channel-id/); he can easily watch ["onNewSession"](http://www.rtcmulticonnection.org/docs/onNewSession/) event and he can easily join sessions that are created inside above big-room.
+
+["onNewSession"](http://www.rtcmulticonnection.org/docs/onNewSession/), by default, auto tries to join the session. However you can easily override it.
+
+RTCMultiConnection uses a term named as "start-transmitting-room-descriptions" which is used as a default option; however one can easily override it by passing "dontTransmit" Boolean over "open" method.
+
+Start-transmitting room description simply means that, as soon as [`connection.open`](http://www.rtcmulticonnection.org/docs/open/) is called, RTCMultiConnection will make "websocket.send" request after every 3-seconds. "onNewSession" event for remote users will be fired accordingly.
+
+Here is the default behavior:
+
+```javascript
+var connection = new RTCMultiConnection();
+connection.channel = 'big-room';
+connection.session = { video: true };
+connection.onNewSession = function(session) {
+    connection.join(session);
+    // "onNewSession" will not fire after calling "join" method
+};
+btnOpenRoom.onclick = function() {
+    connection.open('Session-ID');
+};
+connection.connect(); // needed for participants so that we can fire "onNewSession" event.
+```
+
+Here is overridden behavior that skips room-transmission:
+
+```javascript
+var connection = new RTCMultiConnection();
+connection.channel = 'big-room';
+connection.session = { video: true };
+btnOpenRoom.onclick = function() {
+    connection.userid = 'session-owner-id';
+    connection.sessionid = 'session-id';
+    connection.open({
+        dontTransmit: true  // "onNewSession" will NEVER fire
+    });
+};
+btnJoinRoom.onclick = function() {
+    var sessionOwnerId = database.sessionOwnerId;
+    var sessionId = database.sessionId;
+    connection.join({
+        userid: sessionOwnerId,
+        sessionid: sessionId,
+        session: { video: true }, // or connection.session
+        extra: {} // you can even fetch "owner.extra" object from database
+    });
+};
+```
+
+You can see that the person who creates room, need to provide NOT-only his userid, but also "session-id".
+
+But the person who joins his room, MUST provide following things:
+
+1. "userid" ====== OWNER-UserID
+2. "sessionid" ======== OWNER-SessionID
+3. "extra" ======= OWNER extra data (optional)
+4. "session" ===== Usually it is equivalent to `connection.session` object
+
+## Here is RAW-diagram:
+
+```
+Big-room i.e. channel (whilst using dontTransmit:true) >>
+         >> Session ID === 007
+                >> OWNER should provide both userid and sessionid
+                >> All participants should provide OWNER_UserID, Owner_SessionID, extra, session obj
+         >> Session ID === 123
+                >> OWNER should provide both userid and sessionid
+                >> All participants should provide OWNER_UserID, Owner_SessionID, extra, session obj
+         >> Session ID === 754
+                >> OWNER should provide both userid and sessionid
+                >> All participants should provide OWNER_UserID, Owner_SessionID, extra, session obj
+```
+
+The default behavior looks like this:
+
+```
+Big-room i.e. channel (whilst using dontTransmit:true) >>
+         >> Session ID === 007
+                >> OWNER should provide both userid and sessionid
+                >> "onNewSession" will be fired for all participants
+                >> You can show all sessions in a <list>
+                >> All such sessions are stored in "connection.sessionDescriptions"
+         >> Session ID === 123
+                >> OWNER should provide both userid and sessionid
+                >> "onNewSession" will be fired for all participants
+                >> You can show all sessions in a <list>
+                >> All such sessions are stored in "connection.sessionDescriptions"
+         >> Session ID === 754
+                >> OWNER should provide both userid and sessionid
+                >> "onNewSession" will be fired for all participants
+                >> You can show all sessions in a <list>
+                >> All such sessions are stored in "connection.sessionDescriptions"
+```
+
+You can even use something like this:
+
+```javascript
+var connection = new RTCMultiConnection();
+connection.channel = 'big-room';
+connection.session = { video: true };
+connection.onNewSession = function(session) { }; // EMPTY
+
+btnOpenRoom.onclick = function() {
+    connection.open('Session-ID');
+};
+
+btnJoinRoom.onclick = function() {
+    var session = connection.sessionDescriptions['Session-ID'];
+    if(!session) return;
+
+    connection.join( session );
+};
+```
+
+### Conclusion:
+
+* `connection.channel` provides big-room-id and it is always used.
+* Owner MUST set `connection.sessionid`. Otherwise, RTCMultiConnection will set `connection.sessionid = connection.channel` i.e it is assumed that this channel merely have single session.
+* Participant should be having same channel-id, and he can pass both owner's [`userid`](http://www.rtcmulticonnection.org/docs/userid/) and owner's [`sessionid`](http://www.rtcmulticonnection.org/docs/sessionid/) to [join](http://www.rtcmulticonnection.org/docs/join/) his session.
+
+### In simple words:
+
+>>> All users who are having same-channel-id can join with each other. Anyone can open the room. Anyone can join that room.
+
+### If two different domains are using:
+
+* same signaling medium i.e. firebase or websockets
+* same [channel-id](http://www.rtcmulticonnection.org/docs/channel-id/)
+
+then both domain can share sessions with each other. Users from both domains can connect with each other.
