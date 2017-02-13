@@ -22,6 +22,8 @@
 
 ## iOS + Android
 
+> Open-sourced cordova apps: http://webrtcweb.com/cordova-apps/
+
 * [See How to Write Android Apps](http://www.rtcmulticonnection.org/docs/Write-Android-Apps/)
 * [See How to Write iOS Apps](http://www.rtcmulticonnection.org/docs/Write-iOS-Apps/)
 
