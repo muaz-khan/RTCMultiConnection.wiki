@@ -143,3 +143,39 @@ You can use `DetectRTC.MediaDevices` that returns list of:
 1. All audio input devices (microphones)
 2. All audio output devices (speakers)
 3. All video input devices (cameras)
+
+## Change Resolutions
+
+```javascript
+var videoConstraints = {
+    mandatory: {
+        minWidth: 1920,
+        minHeight: 1080,
+        minAspectRatio: 1.77,
+        minFrameRate: 32
+    },
+    optional: [{
+        sourceId: 'camera-source-id'
+    }]
+};
+
+var audioConstraints = {
+    mandatory: {},
+    optional: []
+};
+
+if (DetectRTC.browser.name === 'Firefox') {
+    videoConstraints = {
+        with: 1920,
+        height: 1080,
+        frameRate: 32,
+        deviceId: 'camera-source-id'
+    };
+    audioConstraints= true;
+}
+
+connection.mediaConstraints = {
+    video: videoConstraints,
+    audio: audioConstraints
+};
+```
