@@ -20,7 +20,7 @@ connection.onCustomMessage = function(message) {
    }
 
    if(message.userOnline == true) {
-       var image = document.getElementById('img-' + message.userid');
+       var image = document.getElementById('img-' + message.userid);
        image.src = 'user-online.png';
    }
 }
