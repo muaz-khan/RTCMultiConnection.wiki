@@ -90,7 +90,7 @@ document.getElementById('join').onclick = function() {
 };
 ```
 
-##### Date-only connection?
+##### Data-only connection?
 
 ```javascript
 connection.sdpConstraints.mandatory = {
