@@ -5,7 +5,7 @@
 First of all, link [`hark.js`](https://github.com/muaz-khan/RTCMultiConnection/blob/master/v2.2.2/dev/hark.js):
 
 ```html
-<script src="https://rawgit.com/muaz-khan/RTCMultiConnection/master/v2.2.2/dev/hark.js"></script>
+<script src="https://cdn.webrtc-experiment.com/hark.js"></script>
 ```
 
 Now paste following code in your HTML/PHP files:
