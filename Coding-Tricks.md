@@ -1,6 +1,35 @@
 > This wiki page explains some useful RTCMultiConnectilon coding tricks.
 
-##### Adding screen at runtime?
+# Get First Peer Object
+
+Useful for one-to-one connection.
+
+```javascript
+var firstUser = connection.peers[connection.getAllParticipants()[0]];
+var nativePeer = firstUser.peer;
+```
+
+# Validate First User's Audio Tracks
+
+You can use same code for video tracks as well.
+
+```javascript
+var firstUserAudioTrack = connection.peers[connection.getAllParticipants()[0]].peer.getRemoteStreams()[0].getAudioTracks()[0];
+
+if(!firstUserAudioTrack) {
+   alert('First user is NOT sending any audio track');
+}
+
+if(!firstUserAudioTrack.enabled) {
+    alert('First user disabled his audio track');
+}
+
+if(firstUserAudioTrack.muted) {
+    alert('First user muted his audio track');
+}
+```
+
+# Adding screen at runtime?
 
 ```javascript
 document.getElementById('share-screen').onclick = function() {
@@ -38,7 +67,7 @@ document.getElementById('share-screen').onclick = function() {
 };
 ```
 
-##### User is expected to be NOT having microphone or webcam?
+# User is expected to be NOT having microphone or webcam?
 
 ```javascript
 if (connection.UA.isChrome) {
@@ -90,7 +119,7 @@ document.getElementById('join').onclick = function() {
 };
 ```
 
-##### Data-only connection?
+# Data-only connection?
 
 ```javascript
 connection.sdpConstraints.mandatory = {
@@ -99,7 +128,7 @@ connection.sdpConstraints.mandatory = {
 };
 ```
 
-##### Facing media capturing error?
+# Facing media capturing error?
 
 ```javascript
 connection.mediaConstraints = {
@@ -108,7 +137,7 @@ connection.mediaConstraints = {
 };
 ```
 
-##### Worried about too many messages?
+# Worried about too many messages?
 
 To reduce number of messages, you can call [`open`](http://www.rtcmulticonnection.org/docs/open/) method with `dontTransmit:true`. Also, you should use `trickleIce=false`:
 
@@ -132,7 +161,7 @@ connection.join({
 });
 ```
 
-##### Stereo audio?
+# Stereo audio?
 
 ```javascript
 connection.mediaConstraints.audio = {
@@ -146,7 +175,7 @@ connection.mediaConstraints.audio = {
 And:
 * http://www.rtcmulticonnection.org/docs/processSdp/#maxaveragebitrate
 
-##### Voice Activity Detection
+# Voice Activity Detection
 
 RTCMultiConnection-v2.2.4 (latest) updates disables [`onspeaking`](http://www.rtcmulticonnection.org/docs/onspeaking/) event for remote stream; which means that only local media stream's activity is detected using `hark.js`. 
 
@@ -240,7 +269,7 @@ connection.onstream = function(e) {
 };
 ```
 
-##### How to handle who is typing?
+# How to handle who is typing?
 
 * As soon as you'll press a key, a `lastMessageUUID` number will be generated; which will be used until you press ENTER key to send the message.
 * As soon as `onmessage` event is fired, remote users are using same `lastMessageUUID` object to create a DIV and display message e.g. "Remote peer is typing..."
@@ -368,7 +397,7 @@ function remove(lastMessageUUID) {
 }
 ```
 
-##### Share screen using custom methods
+# Share screen using custom methods
 
 RTCMultiConnection is having [`attachExternalStream`](https://github.com/muaz-khan/RTCMultiConnection/blob/master/dev/RTCMultiConnection.js#L851) that can be used to attach multiple external screen streams.
 
