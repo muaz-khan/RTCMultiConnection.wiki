@@ -1,4 +1,4 @@
-> This wiki page explains some useful RTCMultiConnectilon coding tricks.
+# RTCMultiConnection coding tricks
 
 * [Get First Peer Object](#get-first-peer-object)
 * [Validate First User's Audio Tracks](#validate-first-users-audio-tracks)
