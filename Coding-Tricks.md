@@ -1,5 +1,17 @@
 > This wiki page explains some useful RTCMultiConnectilon coding tricks.
 
+* [Get First Peer Object](#get-first-peer-object)
+* [Validate First User's Audio Tracks](#validate-first-users-audio-tracks)
+* [Adding screen at runtime?](#adding-screen-at-runtime)
+* [User is expected to be NOT having microphone or webcam?](#user-is-expected-to-be-not-having-microphone-or-webcam)
+* [Data-only connection?](#data-only-connection)
+* [Facing media capturing error?](#facing-media-capturing-error)
+* [Worried about too many messages?](#worried-about-too-many-messages)
+* [Stereo audio?](#stereo-audio)
+* [Voice Activity Detection](#voice-activity-detection)
+* [How to handle who is typing?](#how-to-handle-who-is-typing)
+* [Share screen using custom methods](#share-screen-using-custom-methods)
+
 # Get First Peer Object
 
 Useful for one-to-one connection.
