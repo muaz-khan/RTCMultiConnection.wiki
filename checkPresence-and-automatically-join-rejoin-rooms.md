@@ -8,7 +8,7 @@ Here is complete example explaining how to check if owner (room moderator) leave
 connection.sessionid = 'room-id';
 
 connection.onleave = function(event) {
-    if (event.userid === connection.sessionid) {
+    if (event.userid === connection.sessionid && !isOwnerPesenceCheckingOn) {
         isOwnerPesenceCheckingOn = true;
         startCheckingForOwnerPresence();
     }
