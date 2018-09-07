@@ -1,6 +1,6 @@
 # [Wiki Pages](https://github.com/muaz-khan/RTCMultiConnection/wiki)
 
-> You may wanna check [Dozens of RTCMultiConnection Docs](http://www.rtcmulticonnection.org/docs/)
+> You may wanna check [Dozens of RTCMultiConnection Docs](https://www.rtcmulticonnection.org/docs/)
 
 * [Select Camera and Microphone Devices](https://github.com/muaz-khan/RTCMultiConnection/wiki/Select-Camera-and-Microphone-Devices)
 * [Fix Duplicate Videos Issues](https://github.com/muaz-khan/RTCMultiConnection/wiki/Fix-Duplicate-Videos-Issues)
@@ -22,13 +22,14 @@
 * [Detect Who is Speaking](https://github.com/muaz-khan/RTCMultiConnection/wiki/Detect-Who-is-Speaking)
 * [RTCMultiConnection StreamID](https://github.com/muaz-khan/RTCMultiConnection/wiki/RTCMultiConnection-StreamID)
 * [checkPresence and automatically join rejoin rooms](https://github.com/muaz-khan/RTCMultiConnection/wiki/checkPresence-and-automatically-join-rejoin-rooms)
+* [WebRTC Data Channels Latency Detection](https://github.com/muaz-khan/RTCMultiConnection/wiki/WebRTC-Data-Channels-Latency-Detection)
 
 ## iOS + Android
 
-> Open-sourced cordova apps: http://webrtcweb.com/cordova-apps/
+> Open-sourced cordova apps: https://webrtcweb.com/cordova-apps/
 
-* [See How to Write Android Apps](http://www.rtcmulticonnection.org/docs/Write-Android-Apps/)
-* [See How to Write iOS Apps](http://www.rtcmulticonnection.org/docs/Write-iOS-Apps/)
+* [See How to Write Android Apps](https://www.rtcmulticonnection.org/docs/Write-Android-Apps/)
+* [See How to Write iOS Apps](https://www.rtcmulticonnection.org/docs/Write-iOS-Apps/)
 
 ## YouTube Channel
 
