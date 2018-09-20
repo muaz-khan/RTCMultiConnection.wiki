@@ -23,6 +23,7 @@
 * [RTCMultiConnection StreamID](https://github.com/muaz-khan/RTCMultiConnection/wiki/RTCMultiConnection-StreamID)
 * [checkPresence and automatically join rejoin rooms](https://github.com/muaz-khan/RTCMultiConnection/wiki/checkPresence-and-automatically-join-rejoin-rooms)
 * [WebRTC Data Channels Latency Detection](https://github.com/muaz-khan/RTCMultiConnection/wiki/WebRTC-Data-Channels-Latency-Detection)
+* [How to remove video on user left](https://github.com/muaz-khan/RTCMultiConnection/wiki/How-to-remove-video-on-user-left)
 
 ## iOS + Android
 
