@@ -123,3 +123,100 @@ connection.onmessage = function(event) {
 2. `onstream` event must set both `video.id=event.stream.id` as well as `video.setAttribute('data-userid', event.userid)`.
 3. If you're using `beforeunload` on your own page then please make sure to set `connection.closeBeforeUnload=false` and also manually `connection.closeSocket()`. It is recommended even if you're not already using `beforeunload` because this gives you full control over how/when you stop the socket and streams.
 4. Please set `connection.session.data=true` to open WebRTC data connection. This allows you send messages like `'i-am-leaving'` or `{userLeft:true}` etc. Your `onmessage` event listener can check for all such notifications and remove videos accordingly.
+
+----
+
+## How to handle screen sharing stopped
+
+If you're using `addStream`:
+
+```javascript
+connection.addStream({
+    screen: true,
+    oneway: true,
+    streamCallback: function(screen) {
+        addStreamStopListener(screen, function() {
+            connection.send({
+                screebEnded: true,
+                streamid: screen.id
+            });
+
+            var video = document.getElementById(screen.id);
+            if (video && video.parentNode) {
+                video.parentNode.removeChild(video);
+            }
+        });
+    }
+});
+
+connection.onmessage = function(event) {
+    if (event.data.screebEnded === true) {
+        var video = document.getElementById(event.data.streamid);
+        if (video && video.parentNode) {
+            video.parentNode.removeChild(video);
+        }
+    }
+};
+```
+
+Otherwise if you're using getUserMedia API yourselves:
+
+```javascript
+navigator.mediaDevices.getUserMedia({
+    video: screenParameters
+}).then(function(screen) {
+    screen.streamid = screen.id;
+    screen.isScreen = true;
+    connection.attachStreams.push(screen);
+    screenVideoElement.srcObject = screen;
+
+    addStreamStopListener(screen, function() {
+        connection.send({
+            screebEnded: true,
+            streamid: screen.id
+        });
+
+        screenVideoElement.srcObject = null;
+    });
+});
+
+connection.onmessage = function(event) {
+    if (event.data.screebEnded === true) {
+        var video = document.getElementById(event.data.streamid);
+        if (video && video.parentNode) {
+            video.parentNode.removeChild(video);
+        }
+    }
+};
+```
+
+## `addStreamStopListener`
+
+Here is the `addStreamStopListener` function:
+
+```javascript
+function addStreamStopListener(stream, callback) {
+    var streamEndedEvent = 'ended';
+    if ('oninactive' in stream) {
+        streamEndedEvent = 'inactive';
+    }
+    stream.addEventListener(streamEndedEvent, function() {
+        callback();
+        callback = function() {};
+    }, false);
+    stream.getAudioTracks().forEach(function(track) {
+        track.addEventListener(streamEndedEvent, function() {
+            callback();
+            callback = function() {};
+        }, false);
+    });
+    stream.getVideoTracks().forEach(function(track) {
+        track.addEventListener(streamEndedEvent, function() {
+            callback();
+            callback = function() {};
+        }, false);
+    });
+}
+```
+
+via: https://www.webrtc-experiment.com/webrtcpedia/#stream-ended-listener
