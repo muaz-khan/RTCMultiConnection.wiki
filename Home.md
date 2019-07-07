@@ -11,6 +11,7 @@
 * [Voice Activity Detection](#voice-activity-detection)
 * [How to handle who is typing?](#how-to-handle-who-is-typing)
 * [Share screen using custom methods](#share-screen-using-custom-methods)
+* [Replace Tracks](#replace-tracks)
 
 # Get First Peer Object
 
@@ -513,3 +514,34 @@ function initHark(args) {
     });
 }
 ```
+
+## Replace Tracks
+
+```javascript
+setTrack(track, type) {
+  return new Promise((resolve, reject) => {
+    // Check track and type are valid
+    if (!track || !type) reject(new Error('You don\'t set track or type track.'));
+    // Check that track is not ended
+    if (track.readyState === 'ended') reject(new Error('You don\'t can\'t replace with an "ended" track.'));
+    // Each all participants for send screen track
+    const foo = this.connection.getAllParticipants().forEach((pid) => {
+      // Get peer connection of every participant
+      const { peer } = this.connection.peers[pid];
+      // Check that peer have senders or next peer
+      if (!peer.getSenders) return;
+      // Get all 
+      peer.getSenders().forEach((sender) => {
+        // Check the sender of peer and track, or next sender
+        if (!sender || !sender.track) return;
+        //  Get the track type and replace track with the new stream if match
+        if (sender.track.kind === type && track) sender.replaceTrack(track);
+      });
+    });
+    // Wait for replace to all peers and ready
+    Promise.all(foo).then(() => resolve()).catch(() => reject());
+  });
+}
+```
+
+via: https://github.com/muaz-khan/RTCMultiConnection/issues/652#issuecomment-508601407
